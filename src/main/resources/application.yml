@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: idv-document-service
+  main:
+    banner-mode: off
+
+server:
+  port: 8080
