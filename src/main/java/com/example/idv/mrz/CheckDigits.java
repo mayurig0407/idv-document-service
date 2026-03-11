@@ -38,7 +38,26 @@ public final class CheckDigits {
         if (!isValid(line2.substring(21, 27), line2.charAt(27))) {
             failed.add(CheckDigitField.EXPIRY_DATE);
         }
+        if (!isOptionalDataValid(line2.substring(28, 42), line2.charAt(42))) {
+            failed.add(CheckDigitField.OPTIONAL_DATA);
+        }
+        if (!isValid(compositeField(line2), line2.charAt(43))) {
+            failed.add(CheckDigitField.COMPOSITE);
+        }
         return failed;
+    }
+
+    /** An optional-data field that holds only filler may carry '<' instead of a check digit. */
+    static boolean isOptionalDataValid(String optionalData, char checkDigit) {
+        if (optionalData.chars().allMatch(c -> c == '<')) {
+            return checkDigit == '<' || checkDigit == '0';
+        }
+        return isValid(optionalData, checkDigit);
+    }
+
+    /** Composite input: document number, date of birth and expiry date, each with its check digit. */
+    static String compositeField(String line2) {
+        return line2.substring(0, 10) + line2.substring(13, 20) + line2.substring(21, 28);
     }
 
     private static int valueOf(char c) {

@@ -6,5 +6,7 @@ package com.example.idv.mrz;
 public enum CheckDigitField {
     DOCUMENT_NUMBER,
     DATE_OF_BIRTH,
-    EXPIRY_DATE
+    EXPIRY_DATE,
+    OPTIONAL_DATA,
+    COMPOSITE
 }
