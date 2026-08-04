@@ -13,7 +13,7 @@
 
     <groupId>com.example.idv</groupId>
     <artifactId>idv-document-service</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0-SNAPSHOT</version>
     <name>idv-document-service</name>
     <description>Passport MRZ verification service (ICAO 9303, TD3)</description>
 
