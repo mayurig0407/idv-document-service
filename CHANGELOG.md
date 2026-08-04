@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+### Added
+- Verification decisions are logged with a masked document number (IDV-118).
+- Defect report template for release testing (IDV-131).
+
+### Changed
+- Spring Boot 3.5.16.
+
 ## 1.6.0
 
 ### Added
