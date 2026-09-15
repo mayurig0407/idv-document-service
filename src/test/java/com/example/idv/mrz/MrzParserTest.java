@@ -13,11 +13,11 @@ class MrzParserTest {
 
     @Test
     void readsNamesFromLine1() {
-        Td3Mrz mrz = Td3Mrz.passport();
+        Td3Mrz mrz = Td3Mrz.passport().surname("VAN DER BERG").givenNames("ELENA ROSE");
 
         MrzData data = parser.parse(mrz.line1(), mrz.line2());
 
-        assertThat(data.surname()).isEqualTo("MARLOW");
+        assertThat(data.surname()).isEqualTo("VAN DER BERG");
         assertThat(data.givenNames()).isEqualTo("ELENA ROSE");
     }
 
