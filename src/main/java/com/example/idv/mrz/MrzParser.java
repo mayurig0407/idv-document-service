@@ -1,8 +1,5 @@
 package com.example.idv.mrz;
 
-import java.time.DateTimeException;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 
@@ -33,35 +30,10 @@ public class MrzParser {
                 names.length > 1 ? toText(names[1]) : "",
                 withoutFiller(line2.substring(0, 9)),
                 withoutFiller(line2.substring(10, 13)),
-                parseBirthDate(line2.substring(13, 19)),
+                MrzDates.parse(line2.substring(13, 19)),
                 line2.charAt(20),
-                parseExpiryDate(line2.substring(21, 27)),
+                MrzDates.parse(line2.substring(21, 27)),
                 withoutFiller(line2.substring(28, 42)));
-    }
-
-    /** A birth date cannot be in the future, so a date after today belongs to the previous century. */
-    private static LocalDate parseBirthDate(String yymmdd) {
-        LocalDate date = parseDate(yymmdd);
-        return date.isAfter(LocalDate.now(ZoneOffset.UTC)) ? date.minusYears(100) : date;
-    }
-
-    /** Passports are valid for at most 10 years, so expiry dates are always in this century. */
-    private static LocalDate parseExpiryDate(String yymmdd) {
-        return parseDate(yymmdd);
-    }
-
-    private static LocalDate parseDate(String yymmdd) {
-        if (!yymmdd.matches("\\d{6}")) {
-            throw new MrzFormatException("Invalid MRZ date: " + yymmdd);
-        }
-        try {
-            return LocalDate.of(
-                    2000 + Integer.parseInt(yymmdd.substring(0, 2)),
-                    Integer.parseInt(yymmdd.substring(2, 4)),
-                    Integer.parseInt(yymmdd.substring(4, 6)));
-        } catch (DateTimeException e) {
-            throw new MrzFormatException("Invalid MRZ date: " + yymmdd);
-        }
     }
 
     private static void requireTd3Line(String line, String name) {
