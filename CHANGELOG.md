@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0 (unreleased)
+
+### Changed
+- MRZ date parsing moved into `MrzDates`; `MrzParser` no longer reads the system clock (IDV-212).
+
 ## 1.7.0
 
 ### Added
